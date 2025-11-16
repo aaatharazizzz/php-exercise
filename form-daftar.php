@@ -36,7 +36,7 @@
         }
         ?>
         <fieldset>
-            <form id="daftar-form" action="/do.add-siswa.php" method="POST">
+            <form id="daftar-form" action="/do.add-siswa.php" method="POST" enctype="multipart/form-data">
                 <div>
                     <label for="nama" class="form-label">Nama</label>
                     <input type="text" required maxlength="100" name="nama" id="daftar-nama" class="form-control mb-3" placeholder="Nama Lengkap">
@@ -63,6 +63,8 @@
                     <option value="6">Khonghucu</option>
                     <option value="7">Kepercayaan</option>
                 </select>
+                <label for="daftar-pasfoto" class="form-label">Pasfoto 3x4. format *.png, *.jpg, *.jpeg</label>
+                <input required type="file" class="form-control mb-3" name="pasfoto" id="daftar-pasfoto" accept="image/png,image/jpeg">
                 <input type="submit" name="daftar-submit" class="btn btn-primary" value="Daftar">
             </form>
         </fieldset>
@@ -70,7 +72,6 @@
     
     <script>
         
-
     </script>
 </body>
 </html>

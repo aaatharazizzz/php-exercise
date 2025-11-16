@@ -62,10 +62,11 @@
             <table class="table table-striped table-bordered table-sm" style="table-layout:fixed">
                 <thead class="text-center">
                     <tr>
-                        <th scope="col" width="10%">ID</th>
+                        <th scope="col" width="5%">ID</th>
+                        <th scope="col" width="10%">Foto</th>
                         <th scope="col" width="20%">Nama</th>
                         <th scope="col" width="30%">Alamat</th>
-                        <th scope="col" width="10%">Kelamin</th>
+                        <th scope="col" width="5%">Kelamin</th>
                         <th scope="col" width="10%">Agama</th>
                         <th scope="col" width="20%">Tindakan</th>
                     </tr>
@@ -84,23 +85,27 @@
                     $total_rows = mysqli_fetch_assoc($size_query)["total"];
                     $total_pages = ceil($total_rows / $row_limit);
 
-                    $query = "SELECT s.id, s.nama, s.alamat, s.kelamin, a.nama AS agama
+                    $query = "SELECT s.id, s.nama, s.alamat, s.kelamin, a.nama AS agama, s.pasfoto_path
                     FROM Siswa s
                     JOIN Agama a ON s.agama_id = a.id
-                    ORDER BY s.id
+                    ORDER BY s.id DESC
                     LIMIT $begin_row, $row_limit";
                     $query_result = mysqli_query($connection, $query);
                     $result_length = mysqli_num_rows($query_result);
                     
                     while($row = mysqli_fetch_array($query_result)) {
                         $id = $row["id"];
+                        $pasfoto_path = filter_var($row["pasfoto_path"], FILTER_SANITIZE_STRING);
                         $nama = filter_var($row["nama"], FILTER_SANITIZE_STRING);
                         $alamat = filter_var($row["alamat"], FILTER_SANITIZE_STRING);
                         $kelamin = filter_var($row["kelamin"], FILTER_SANITIZE_STRING);
-                        $agama = filter_var($row["agama"], FILTER_SANITIZE_STRING);
+                        $agama = filter_var($row["agama"], filter: FILTER_SANITIZE_STRING);
                         ?>
                         <tr>
                             <td id="siswa-row-<?=$id?>-id" class="text-center"><?=$row["id"]?></td>
+                            <td id="siswa-row-<?=$id?>-foto" class="text-center">
+                                <img src="images/<?=$pasfoto_path == null ? "placeholder_pasfoto.png" : $pasfoto_path?>" class="pasfoto-entry">
+                            </td>
                             <td id="siswa-row-<?=$id?>-nama"><?=$nama?></td>
                             <td id="siswa-row-<?=$id?>-alamat" class="text-truncate"><?=$alamat?></td>
                             <td id="siswa-row-<?=$id?>-kelamin" class="text-center"><?=$kelamin?></td>
@@ -144,7 +149,7 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <form id="edit-form" action="/do.edit-siswa.php" method="POST">
+                <form id="edit-form" action="/do.edit-siswa.php" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="id" id="edit-id" value="">
                     <div>
                         <label for="nama" class="form-label">Nama</label>
@@ -172,6 +177,9 @@
                         <option value="6">Khonghucu</option>
                         <option value="7">Kepercayaan</option>
                     </select>
+                    <label for="edit-pasfoto" class="form-label">Pasfoto 3x4. format *.png, *.jpg, *.jpeg</label>
+                    <input type="file" class="form-control mb-3" name="pasfoto" id="edit-pasfoto" accept="image/png,image/jpeg">
+
                 </form>
             </div>
             <div class="modal-footer">

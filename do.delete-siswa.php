@@ -12,6 +12,15 @@ if(isset($_POST["delete-submit"])) {
         header("Location: /list-siswa.php?deletestatus=error");
         exit();
     }
+    
+    $stmt = $connection->prepare("SELECT pasfoto_path FROM Siswa WHERE id = ?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $pasfoto = $stmt->get_result()->fetch_assoc();
+    if($pasfoto["pasfoto_path"] != null && is_file("images/" . $pasfoto["pasfoto_path"])) {
+        unlink("images/" . $pasfoto["pasfoto_path"]);
+    }
+
     $stmt = $connection->prepare("DELETE FROM Siswa WHERE id = ?");
     $stmt->bind_param("i", $id);
     try {

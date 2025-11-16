@@ -1,3 +1,9 @@
 body {
     background-color: rgb(223, 221, 197);
 }
+
+.pasfoto-entry {
+    max-width: 100%;
+    max-height: 100px;
+    aspect-ratio: 3 / 4;
+}
